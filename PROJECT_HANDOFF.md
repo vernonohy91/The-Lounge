@@ -1,220 +1,452 @@
-# The Lounge · Project Handoff & Feature Priorities
+# The Lounge · Product Direction & Project Handoff
 
 **Repository:** https://github.com/vernonohy91/The-Lounge  
-**Status snapshot:** 29 December 2026  
-**Current release stage:** v0.1.0 prototype  
-**Product direction:** private, invite-only circles for small groups of people. No public profiles, no friend requests, and no recommendation algorithm.
+**Document reviewed:** 29 December 2026  
+**Current release stage:** v0.1.0 local prototype  
+**Product direction:** a calm, private digital living room for small groups of people who already know one another.
 
-> This document is the shared project handoff for contributors. Treat the status labels as authoritative: a feature described as planned or scaffolded is not yet production-ready.
+> This is the product and engineering source of truth for contributors. Distinguish implemented, scaffolded, and planned work. Do not describe a prototype feature as secure or production-ready until its acceptance tests pass.
 
-## 1. Current state — what exists today
+---
 
-### Working prototype
+## 1. Product vision
 
-The current frontend is a local/offline prototype built with Vite, JavaScript, CSS and Capacitor configuration.
+### What The Lounge is
 
-Implemented in the local prototype:
+The Lounge is a small, invite-only home for an existing circle of friends, family, or a close-knit group. It should make it easier to keep up with one another, make simple plans, and preserve a few good memories without the pressure and noise of mainstream social media.
+
+**Product promise:** private circles, familiar people, easy plans, and small moments worth keeping.
+
+### What The Lounge is not
+
+- Not a public social network or friend-discovery app.
+- Not a replacement for WhatsApp or Signal messaging.
+- Not a Discord-style server with many channels and complex settings.
+- Not a creator/course/membership platform.
+- Not an engagement-optimised feed, popularity contest, or gamified habit app.
+- Not a product that claims end-to-end encryption unless it is deliberately designed, implemented, audited, and tested.
+
+### Target circle
+
+- Typical circle: 4–15 people.
+- Supported capacity: 2–30 members for the current product direction; revisit only with evidence.
+- Members generally know one another outside the app.
+- A person may own one circle and participate in other circles.
+- No public member directory, open discovery, public profiles, or searchable circles.
+
+### Product principles
+
+1. **People before features.** Make it easier to care about a small group, not to spend more time in an app.
+2. **Private by default.** Membership, posts, plans, media, and archives are visible only to authorized circle members.
+3. **Low pressure.** No streaks, follower counts, public like totals, read-receipt pressure, or engagement ranking.
+4. **Simple structure.** A member should understand the app without learning channels, servers, workspaces, or complicated roles.
+5. **No surprise loss.** Explain what expires, what is archived, who can see it, and when it is permanently deleted.
+6. **Comfort is a product feature.** Retain the existing warm, relaxed visual language.
+7. **Useful offline, honest online.** Show clear sync/offline state; never pretend local demo data has been shared with other members.
+
+---
+
+## 2. Competitive review and what to learn
+
+Research snapshot: 29 December 2026. Feature descriptions below are based primarily on official product/help pages and current app listings. Product availability can vary by country and platform.
+
+| App | What it does well | What The Lounge should learn | What The Lounge should not copy |
+|---|---|---|---|
+| **BAND** ([Google Play](https://play.google.com/store/apps/details?id=com.nhn.android.band)) | Group posts, announcements, calendar, reminders, albums, polls, tasks, and group administration. | A reliable group home, practical event planning, persistent group information, and optional reminders. | Do not expose every tool at once. A small friend circle does not need a full club/school/team management suite. |
+| **Retro** ([Google Play](https://play.google.com/store/apps/details?id=io.lonepalm.retro)) | Private-friend photo sharing and a weekly photo-journal/recap concept designed to feel less pressured than mainstream social media. | The emotional quality of small memories, a weekly rhythm, and an interface that does not demand constant posting. | Do not make The Lounge photo-only. Text updates, gentle support, and making plans are equally important. |
+| **WhatsApp Communities** ([official overview](https://faq.whatsapp.com/495856382464992/)) | Familiar group messaging, announcement groups, smaller topic groups, events, polls, reactions, files, and admin controls. WhatsApp states that personal messages and calls in Communities are end-to-end encrypted. | Make invitations and everyday actions understandable. Keep event planning lightweight and easy to respond to. | Do not rebuild a full chat product or create multiple nested groups by default. A chronological circle feed and memory layer are the differentiators. |
+| **Signal Groups** ([group chats](https://support.signal.org/hc/en-us/articles/360007319331-Group-chats), [group links](https://support.signal.org/hc/en-us/articles/360051086971-Group-Link-or-QR-code)) | Privacy-focused group messaging, group-link/QR invitations, optional admin approval, and clear group admin controls. Signal says its service has no record of group memberships, titles, avatars, or attributes. | Strong invitation controls, clear membership administration, privacy-minimising design, and honest security language. | Do not claim Signal-like end-to-end encryption. The current Supabase-style architecture is not E2EE. Do not add advanced messaging complexity without a real need. |
+| **Discord** ([official server guide](https://support.discord.com/hc/en-us/articles/33023827550359-Discord-Server-Setup-Guide)) | Channels, role-based permissions, threads, polls, voice, and flexible invitation options. | Keep role permissions explicit and let people find the right conversation. | Avoid server/channel sprawl, dense navigation, voice-room features, and configuration-heavy onboarding. |
+| **Circle** ([platform overview](https://circle.so/platform)) | A broad platform for paid memberships, courses, discussions, group chats, events, workflows, and community operations. | Consistent spaces, permission models, and useful event management. | Do not become a creator-business platform with courses, paywalls, analytics dashboards, AI automation, or monetisation-first design. |
+| **Geneva / Bumble BFF** ([Geneva transition](https://techcrunch.com/2025/09/18/bumble-bffs-revamped-app-is-here-focusing-on-friend-groups-and-community-building/), [Bumble availability update](https://support.bumble.com/hc/en-us/articles/30781191036317-Changes-to-Bumble-For-Friends-and-Bumble-BFF-Mode)) | Geneva combined group chat, forums, events, and community organisation. Its technology later powered Bumble BFF's group features. | The idea that friendship tools should support moving from online conversation to real-world meetups. | Do not treat the standalone Geneva app as a current independent product: it was wound down after the Bumble transition. Bumble's regional availability also varies. |
+
+### Competitive conclusion
+
+No single comparator is the exact product to copy. The best fit is a deliberately smaller combination:
+
+- **BAND's practical group organisation**, reduced to only the tools a friend circle needs.
+- **Retro's calm weekly-memory feeling**, extended beyond photos to small life updates and shared moments.
+- **Signal's privacy mindset**, without claiming its encryption architecture.
+- **WhatsApp's familiarity**, so inviting and onboarding friends feels effortless.
+
+The Lounge's differentiator should be the combination of **a quiet circle feed + simple plans + a gentle memory ritual**, in a warm interface with no public discovery or engagement pressure.
+
+---
+
+## 3. Product shape for v0.2 and later
+
+### Recommended navigation: three destinations
+
+Keep the app to three primary destinations. Use a simple bottom navigation bar on Android and the same three destinations in a compact desktop navigation.
+
+#### 1. Home
+
+The shared living room.
+
+- Circle name and a small member/avatar strip.
+- One unobtrusive compose action: share a thought, small win, photo, or request for support.
+- A chronological feed; newest first. No algorithmic ranking.
+- Simple replies and a small set of expressive reactions.
+- One pinned notice or circle reminder, not a separate complex noticeboard section.
+- Clear empty state that invites a first post without pressuring members.
+- Search can be added when there is enough content to make it useful.
+
+#### 2. Plans
+
+A lightweight way to turn “we should meet” into a real plan.
+
+- Suggest a meal, coffee, outing, game, or other activity.
+- Date/time options and a simple availability poll.
+- RSVP: Going, Maybe, Can't make it.
+- Optional location/meeting note.
+- One clear event owner and event status.
+- Optional reminder with per-circle quiet hours.
+- Show upcoming plans first; past plans can move to Memories.
+
+Do not build a full calendar suite in the first iteration. Start with one event card and a simple availability/RSVP flow.
+
+#### 3. Memories
+
+A calm place to revisit selected moments.
+
+- Weekly Memory Capsule generated from that circle's activity.
+- Members can nominate or save a post/photo to a capsule.
+- Show the week/date and contributing members.
+- Keep archive visibility and retention rules visible.
+- Allow the circle to choose its retention policy.
+- Never permanently delete content without a clearly stated policy and warning.
+
+### Circle settings and profile
+
+Keep settings out of the main navigation. Put them behind the circle menu or profile menu:
+
+- Circle name, description, avatar/theme.
+- Member list and roles.
+- Invite management.
+- Retention settings.
+- Notification preferences.
+- Block/report/help.
+- Export and account controls.
+
+### Features to keep, simplify, defer, or remove
+
+| Existing / proposed feature | Decision | Guidance |
+|---|---|---|
+| Invite-only circles | **Keep — core** | Server-issued, revocable, expiring invites with optional approval. |
+| 2–30 member capacity | **Keep — core for now** | Enforce on the server and re-evaluate only if real groups need a different range. |
+| Feed with replies | **Keep — core** | Chronological, lightweight, no ranking or engagement metrics. |
+| Reactions | **Keep, simplify** | Small expressive set; prevent duplicate reactions from the same member. Do not display popularity rankings. |
+| Outing planner | **Keep — core** | Evolve into Plans with date options, availability, RSVP, and optional reminders. |
+| Noticeboard | **Fold into Home** | One or two pinned notices; do not create another top-level destination. |
+| Weekly Memory Capsule | **Keep — signature feature** | Make it a gentle recap, not a surprise destructive wipe. |
+| Manual backup/export | **Keep — safety feature** | Add cloud export later; validate imports and warn before overwriting. |
+| Multiple circles | **Keep** | A person can own and join different circles. Make switching obvious but unobtrusive. |
+| Member avatar customisation | **Keep, simplify** | Friendly preset avatars and a small set of colours are enough for the first release. |
+| Voice input | **Defer** | Not core to the product; add only after accessibility and device-permission flows are tested. |
+| Anonymous/quiet suggestions | **Later experiment** | Only if a real circle requests it; provide clear rules against abuse. |
+| Circle presence/status | **Fold into Plans** | Availability should be attached to a plan, not a permanent online-status signal. |
+| Direct messages | **Do not build initially** | Members can use an existing messenger for private one-to-one conversation. |
+| Public discovery/search | **Do not build** | Conflicts with the trusted-circle premise. |
+| Public profiles/followers | **Do not build** | Not part of the product promise. |
+| Streaks, badges, leaderboards, points | **Do not build** | Creates social pressure and contradicts the calm product. |
+| AI-generated feed or engagement ranking | **Do not build** | Keep the feed transparent and chronological. |
+| Courses, paid memberships, creator tools | **Do not build** | Not the target audience or use case. |
+| Voice rooms/live streaming | **Defer / likely out of scope** | Adds substantial technical and moderation cost without solving the core job. |
+
+---
+
+## 4. Visual direction — retain the comfy UI
+
+**Do not replace the current warm visual identity with a generic social-media template.** The current palette, card treatment, friendly avatar style, and bilingual tone are an asset.
+
+### Preserve these design foundations
+
+Current design tokens in the repository's CSS:
+
+- Warm background: **#f6f1e7**
+- Paper/card: **#fffdf8**
+- Secondary paper: **#faf7f0**
+- Sand: **#efe8d8**
+- Main text: **#2e342d**
+- Muted text: **#7c786c**
+- Deep sage accent: **#315b44**
+- Border: **#e6ddcb**
+- Soft warm hero treatment around **#c9ae87**
+- Rounded cards and panels, soft shadows, DM Sans + Noto Sans SC.
+
+Retain the friendly, relaxed visual language, but improve hierarchy and mobile ergonomics.
+
+### UX clean-up rules
+
+1. **Reduce visible controls.** The top bar should show the circle identity/switcher and the user's profile. Put language, backup, invites, and administrative actions in menus.
+2. **Use three primary destinations only:** Home, Plans, Memories.
+3. **Make one action visually primary on each screen.** For example, “Share an update” on Home and “Suggest a plan” on Plans.
+4. **Avoid a dashboard full of panels.** Prioritise the feed; show only one pinned notice and the next upcoming plan as supporting content.
+5. **Keep spacing generous.** Use clear card groupings, readable line lengths, and comfortable touch targets.
+6. **Keep the colour palette quiet.** No neon gradients, harsh black backgrounds, or excessive coloured badges.
+7. **Use plain language.** Friendly English and natural Chinese; avoid enterprise terminology such as workspace, engagement, channel management, or member analytics.
+8. **Respect reduced motion and text scaling.** Animation must be subtle and non-essential.
+9. **Design mobile first.** Bottom navigation, safe-area padding, keyboard-safe composer, and touch-friendly dialogs.
+10. **Keep desktop usable.** Use the same information architecture with a restrained max-width layout, not a separate complex dashboard.
+
+### Visual acceptance checks
+
+- A first-time member can identify Home, Plans, and Memories without explanation.
+- A member can post or RSVP in a few taps.
+- The interface remains readable at 320 px wide and with Android font scaling.
+- Empty, loading, error, offline, and permission-denied states use the same calm design language.
+- No main screen contains more than one primary call to action.
+- Navigation and key controls have accessible labels, visible focus, and adequate contrast.
+
+---
+
+## 5. Current implementation status
+
+### What exists in v0.1.0
+
+The repository currently contains a Vite/JavaScript frontend with CSS and Capacitor configuration. The app is a local/offline prototype.
+
+Implemented in the prototype:
 
 - Multiple circles stored on the current device.
-- Circle name, description and configurable member capacity.
+- Circle name, description, and configurable member capacity.
 - Chinese / English interface.
-- Demo member profiles, avatars and identity switching.
-- Posts, categories, search, replies and toggleable reactions.
+- Demo member profiles, avatars, and identity switching.
+- Posts, categories, search, replies, and toggleable reactions.
 - Outing availability planner.
 - Persistent noticeboard and suggested get-togethers.
 - Weekly local archive / Memory Capsule behavior.
-- JSON backup export/import with version, size and structural checks.
+- JSON backup export/import with version, size, and structural checks.
 - PWA manifest and app-shell service worker.
 - Capacitor Android configuration.
 
-### Verified Android build
+### Android build status
 
-- GitHub Actions workflow: `.github/workflows/android.yml`.
-- A debug APK build completed successfully on 29 December 2026 (workflow run #3).
-- The Actions artifact is named `the-lounge-debug-apk`.
-- Debug artifact is for testing, not public release distribution. It expires according to the workflow artifact retention setting.
-- The current workflow builds and uploads a **debug APK only**. It does not yet sign a release APK or publish a GitHub Release.
+- GitHub Actions workflow: **.github/workflows/android.yml**.
+- A debug APK build completed successfully on 29 December 2026.
+- The Actions artifact name is **the-lounge-debug-apk**.
+- The current workflow produces a debug APK for testing.
+- A debug build is not a signed release distribution channel.
+- A stable release signing key, release workflow, release notes, and update process still need to be finalised.
 
-### Critical prototype limitations
+### Critical limitations — do not overstate the prototype
 
-These must be understood by every contributor:
+1. There are **no real user accounts** in the running frontend. Member switching is a demo.
+2. There is **no multi-device synchronisation**. Each installation stores its own local data.
+3. There is **no secure invite redemption** in the running frontend. Demo invite codes are not access control.
+4. The frontend is **not connected to Supabase**. The SQL file is only a starter scaffold.
+5. Weekly archival/reset is **local-device logic**, not a trusted server schedule.
+6. There is no production push notification, reporting/moderation, account recovery, or account deletion flow.
+7. The current data model and UI are not suitable for confidential or sensitive conversations.
 
-1. **No real accounts yet.** Member switching is a local demo feature, not authentication.
-2. **No multi-device sync.** Data is saved in browser/app local storage on one device.
-3. **No secure invite redemption yet.** Any visible/demo invite code is not a real authorization control.
-4. **No server-enforced circle membership in the running frontend.** The client is not yet connected to Supabase.
-5. **Weekly reset is local.** It runs when the app opens and while it is open; it is not a trusted server scheduler.
-6. **No push notifications, moderation/reporting, account recovery, or account deletion flow.**
-7. Do not use the prototype for confidential or sensitive conversations.
+Do not invite real members to rely on this prototype for private information until the P0 work and security tests below are complete.
 
-## 2. Priority roadmap
+---
 
-### P0 — Identity, accounts and access control (must-have before real users)
+## 6. Engineering roadmap
 
-- Integrate Supabase Auth into the app.
-- Support email sign-up/sign-in, email verification, password reset and secure sign-out. Decide separately whether Google/Apple login is needed.
-- Store a stable account ID from the verified auth session. Never let the client choose an arbitrary member ID as the posting identity.
-- Add session restoration, expiry handling and account recovery.
-- Add account deletion and a documented data-deletion process.
-- Create/edit profile only for the authenticated account.
-- Remove demo identity switching and client-side fake member creation from production mode.
-- Handle duplicate accounts, invalid credentials, rate limits and expired sessions gracefully.
+### P0 — Real accounts and identity
 
-**Acceptance checks:**
-- Two separate people can create accounts on two separate devices.
-- A user cannot impersonate another user by editing local storage, request parameters or JavaScript state.
-- Signing out removes access to private circle data on that device.
-- Password reset / email verification work end-to-end.
-- Account deletion removes or anonymizes the user's data according to the published retention policy.
+- Integrate Supabase Auth.
+- Support account creation, email verification, sign-in, sign-out, password recovery, and session restoration.
+- Decide whether social login is necessary; do not add providers before the basic account lifecycle is reliable.
+- Derive the author ID exclusively from the verified session. Never trust a member ID selected by the client.
+- Remove demo member switching and the “post as another member” selector in production mode.
+- Add account deletion and a documented export/deletion process.
+- Handle duplicate email, invalid credentials, network loss, expired sessions, and auth rate limits.
 
-### P0 — Circles, membership and invitations
+**Acceptance tests**
+- Two real people can register and sign in on separate Android devices.
+- A user cannot impersonate another member by editing local storage, client state, or API requests.
+- Signing out prevents access to private cached content on that device.
+- Verification and password recovery work end-to-end.
+- Account deletion removes or anonymises data according to the published policy.
 
-- A user can own one or more circles and participate in other circles.
-- Roles: owner, moderator and member, with clearly defined permissions.
-- Enforce circle capacity on the server, not only in the UI.
-- Generate high-entropy invitation tokens on the server; store only token hashes.
-- Support invitation expiry, revocation, use limits and atomic redemption.
-- Do not expose invite tokens in logs, analytics, screenshots or error messages.
-- Add owner transfer, owner departure, moderator removal and circle deletion rules.
-- Decide what happens to posts and archives when a member leaves or is removed.
+### P0 — Circles, membership, and invitations
 
-**Acceptance checks:**
+- Users can own multiple circles and join circles they are invited to.
+- Roles: owner, moderator, member. Define every permission in one role matrix.
+- Enforce capacity in a database transaction, not only in the UI.
+- Use high-entropy server-generated invitation tokens; store only hashes.
+- Support expiry, revocation, one-time or limited-use redemption, and optional moderator approval.
+- Redeem invitations atomically to prevent race conditions and over-capacity.
+- Never expose invitation tokens in logs, analytics, error reports, or screenshots.
+- Define owner transfer, moderator removal, member departure, circle closure, and data ownership.
+
+**Acceptance tests**
 - An outsider cannot read a circle by guessing its ID.
-- An expired, revoked, already-used (single-use) or over-capacity invite is rejected.
-- Concurrent attempts cannot exceed the member capacity or over-consume an invite.
-- A member of Circle A cannot read or mutate Circle B unless separately invited.
+- Expired, revoked, exhausted, and malformed invitations are rejected.
+- Concurrent redemption cannot exceed the circle capacity or token use limit.
+- A member of Circle A cannot read or mutate Circle B unless separately authorised.
 
-### P0 — Supabase integration and database security
+### P0 — Supabase, data access, and RLS
 
-The file `supabase/schema.sql` is a **starter scaffold only**. It is not wired to the frontend and must be reviewed and tested before production.
+The **supabase/schema.sql** file is a scaffold only. It has not been proven secure merely because policies are present.
 
-- Build a small data-access layer so UI code does not call Supabase from everywhere.
-- Connect Auth, profiles, circles, posts, replies, reactions, availability, notices and memory capsules.
-- Add realtime subscriptions with reconnect handling and duplicate-event protection.
-- Add loading, empty, error and offline states.
-- Validate every write on the server/database as well as in the UI.
-- Test every Row Level Security (RLS) policy using at least two users in at least two separate circles.
-- Review all SECURITY DEFINER functions, execution grants, search paths and owner/role checks.
-- Add database migrations and a repeatable test project; do not rely on manually editing production SQL.
-- Never put a Supabase `service_role` key in a browser or Android app. Client apps may use only the public anon/publishable key; RLS and trusted server-side functions must enforce access.
+- Build a small data-access layer; UI components should not call Supabase directly everywhere.
+- Connect Auth, profiles, circles, memberships, invitations, posts, replies, reactions, plans, notices, and memory capsules.
+- Add explicit loading, empty, error, offline, retry, and reconnect states.
+- Add database migrations and repeatable local/test environments.
+- Test RLS using at least two accounts across at least two circles, including negative tests.
+- Review every SECURITY DEFINER function, execution grant, search path, and ownership/role check.
+- Ensure author IDs cannot be changed by ordinary update requests.
+- Use server timestamps for authoritative event ordering and retention.
+- Never ship a Supabase service-role key in the web app, PWA, APK, or public repository. Client apps may use only the public anon/publishable key; RLS and trusted server functions must enforce access.
 
-**Schema review items to resolve before launch:**
-- Test profile creation with missing, oversized and malformed user metadata. The auth trigger inserts the metadata display name into a column capped at 24 characters; signup should normalize/validate it so an oversized value cannot make account creation fail.
-- Review whether SECURITY DEFINER functions should use a more restrictive search path and fully qualified object names.
-- Ensure users cannot change post/notice authorship through update operations; consider immutable author IDs or narrowly scoped update functions.
-- Define and test owner transfer, owner departure, circle deletion and orphan-data behavior.
-- Confirm invitation updates, member removal and circle-setting changes match the role matrix.
-- Add automated RLS regression tests, including negative tests for cross-circle reads and writes.
+**Existing schema items that still need explicit review**
+- Validate and normalise auth metadata before inserting profile fields with length constraints.
+- Use a restrictive search path and fully qualified references in security-definer functions.
+- Review who can update/delete posts, notices, replies, plans, and memory capsules.
+- Define owner transfer, owner departure, circle deletion, and orphan-data behaviour.
+- Ensure invitation redemption, moderator powers, and capacity changes are transaction-safe.
+- Add automated SQL/RLS regression tests.
 
-### P0 — Safety, privacy and abuse prevention
+### P0 — Safety, privacy, and abuse prevention
 
-Private-by-invitation does not automatically make an app safe. Build safety controls before inviting real groups.
+An invite-only app is not automatically safe. Safety controls are required before a real beta.
 
-- Publish clear community rules and an onboarding/privacy notice.
-- Add report-post, report-member and report-invitation flows.
-- Add block / mute controls and define how they affect circle interactions.
-- Give owners/moderators tools to remove content, remove members, revoke invites and handle reports.
-- Rate-limit sign-up, invite creation/redemption, posting, replies and reactions.
-- Prevent spam, abusive invite guessing and automated account creation.
-- Add server-side text-length limits and safe rendering. Treat user input as untrusted; escape text and never inject raw user HTML.
-- Add a process for appeals and accidental moderation actions.
-- Provide a clear way to export and delete a user's account data.
-- Document retention: what disappears weekly, what enters an archive, who can see archives, and when data is permanently deleted.
-- Keep private circles private by default. Do not add public indexing, public member lists or searchable invite codes.
+- Publish plain-language community rules and a privacy notice.
+- Add report-post, report-member, and report-invitation flows.
+- Add block and mute controls; define exactly how they affect shared-circle activity.
+- Provide owner/moderator actions: remove content, remove members, revoke invites, and review reports.
+- Rate-limit sign-up, login attempts, invite creation/redemption, posts, replies, and reactions.
+- Add spam and invite-guessing protection.
+- Treat all user text and uploaded files as untrusted. Escape content; never render raw user HTML.
+- Define appeals and recovery from accidental moderation.
+- Provide account data export and deletion.
+- Publish retention rules: what is active, what is archived, who can see it, and when it is permanently removed.
+- Keep notifications privacy-conscious; hide post content and sensitive circle details on lock screens by default.
+- Do not market the app as end-to-end encrypted. Current architecture does not implement E2EE.
 
-### P1 — Photos, voice and notifications
+### P1 — Plans and real-world coordination
 
-- Add private media storage only after authentication and storage RLS policies are tested.
-- Use private buckets and short-lived signed URLs; do not make member uploads publicly readable.
-- Restrict file size and MIME types; verify file content server-side, not just its extension.
-- Strip location metadata (EXIF) from images where appropriate and explain media visibility to members.
-- Add upload cancellation, retry and deletion.
-- Treat voice recording/transcription as opt-in. Request microphone permission only when needed and show a clear recording state.
-- Add push notifications with explicit opt-in, per-circle controls and quiet hours.
-- Avoid exposing message contents or sensitive circle details in lock-screen notification previews by default.
+- Replace the prototype's broad availability screen with a simple Plans flow.
+- Create an event with title, date/time options, optional location, creator, and status.
+- Support Going / Maybe / Can't make it.
+- Allow members to vote on possible dates.
+- Add per-circle reminder preferences and quiet hours.
+- Handle time zones and daylight-saving changes correctly.
+- Keep the event history lightweight; move completed plans into Memories.
 
-### P1 — Weekly wipe, archives and data portability
+### P1 — Weekly memories and retention
 
-- Move weekly reset/expiry to a trusted server-side scheduler using a clearly defined circle timezone.
-- Make archive creation and feed expiry transactional and idempotent.
-- Give each circle a configurable retention mode: weekly, rolling period or manual.
-- Make archive inclusion/retention understandable and controllable by the circle.
-- Test backups across schema versions; validate the full document and relationships before importing.
-- Make backup restore recoverable and avoid silently overwriting newer cloud data.
-- Decide how media is included in exports and how deleted users appear in historical archives.
+- Treat the weekly reset as a recap/transition, not silent permanent deletion.
+- Move eligible posts into a weekly capsule in one idempotent server-side transaction.
+- Use a circle-configured timezone and server-controlled schedule.
+- Let members save/nominate a small number of highlights.
+- Give each circle a transparent retention option, for example: archive for a chosen period, retain until an owner deletes, or do not archive.
+- Explain archive visibility before posting and before changing retention settings.
+- Do not let an owner silently change retention in a way that unexpectedly deletes member content.
+- Keep backup schema versions and import validation; never silently overwrite newer cloud data.
 
 ### P1 — Android release and updates
 
-- Keep application ID stable: `com.thelounge.circle`.
-- Create one permanent Android signing/upload keystore; back it up securely in at least two safe places.
-- Never commit the keystore, passwords, signing files or service-role secrets.
-- Configure GitHub Actions secrets for signing only after the release workflow is reviewed.
-- Implement a signed release APK/AAB workflow and publish versioned GitHub Releases.
-- Increase Android `versionCode` for every release and keep the signing certificate consistent.
-- Add release notes, SHA-256 checksums and a clear installation/update guide.
-- Explain that GitHub APK updates are normally manual unless an updater is deliberately implemented. Google Play is the simpler route for managed automatic updates.
-- Test fresh install, upgrade-over-existing-install, downgrade rejection, app-data preservation and recovery from interrupted updates.
-- Test on supported Android versions and a range of screen sizes.
+- Keep application ID stable: **com.thelounge.circle**.
+- Preserve the signing key used for public releases and store a secure backup outside GitHub.
+- Never commit the keystore, signing passwords, Supabase secrets, or private tokens.
+- Add a signed release APK/AAB workflow and versioned GitHub Releases.
+- Increase Android versionCode on every release and maintain signing compatibility.
+- Add release notes, SHA-256 checksum, and a simple install/update guide.
+- Test fresh install, update-over-existing-install, app-data preservation, interrupted update, and rejected downgrade.
+- Consider Google Play for ordinary users once the app is ready; Play provides managed update delivery when package name, version code, and signature are compatible.
+- If distributing APKs directly from GitHub, explain that installation/update may require the user to download and install the new release unless a carefully designed updater is added.
 
-### P2 — Product improvements
+### P2 — Only after the core is stable
 
-- Better circle onboarding and invite management.
-- Member roles and permissions screen.
-- Circle themes, avatars and configurable retention.
-- Searchable circle archive and memory highlights.
-- Outing planner improvements: timezone, reminders, date ranges and RSVP status.
-- Accessibility: screen-reader labels, contrast, text scaling and touch target sizes.
-- Localization review for natural Chinese and English wording.
-- Performance improvements only after profiling realistic circle data sizes.
-- Optional web deployment / PWA install path.
+- Private photo attachments with storage RLS, file-size/type checks, upload cancellation, deletion, and EXIF/location-metadata handling.
+- Per-circle notification preferences.
+- Better archive search and export.
+- Additional themes and avatar choices.
+- Accessibility and translation polish.
+- Optional PWA/web install improvements.
+- Optional anonymous suggestion feature only if real members request it and abuse controls are clear.
 
-## 3. Safety and security rules for contributors
+Do not add direct messages, public discovery, public profiles, gamification, AI feeds, audio rooms, streaming, courses, or creator monetisation as part of the near-term roadmap.
 
-1. Never commit API secrets, signing keys, passwords, private invite tokens or personal user data.
-2. Never put Supabase `service_role` credentials in frontend code, PWA assets, APKs or GitHub public files.
-3. Do not trust client-side role checks, hidden buttons, local storage or UI-only member limits.
-4. Enforce every private-data operation through authenticated server-side authorization and RLS.
-5. Do not log message bodies, passwords, auth tokens, invite tokens or private media URLs.
-6. Use HTTPS/TLS for network access. Protect locally stored session credentials using platform-appropriate secure storage; do not assume ordinary localStorage is secure.
-7. Do not claim end-to-end encryption. The current design does not implement it.
-8. Make retention, archive visibility, account deletion and moderation rules explicit to members.
-9. Review dependency updates and security alerts; pin and update dependencies deliberately.
-10. Require code review for authentication, RLS, invitation, storage, signing and data-retention changes.
+---
 
-## 4. Suggested contributor workstreams
+## 7. Data model direction
 
-| Workstream | Main responsibility | Deliverable |
+Use relational records with circle-scoped ownership and explicit access control.
+
+| Entity | Purpose |
+|---|---|
+| **profiles** | Authenticated user profile, not a separate demo persona |
+| **circles** | Name, description, owner, capacity, timezone, retention settings |
+| **circle_members** | Membership and role per circle |
+| **circle_invites** | Hashed token, expiry, use limits, revocation, approval status |
+| **posts** | Circle update, authenticated author, created/expiry timestamps |
+| **replies** | Reply linked to a post, circle, and authenticated author |
+| **reactions** | Unique reaction keyed by post, user, and reaction type |
+| **notices** | Small number of pinned circle reminders |
+| **plans** | Event details, date options, status, optional location |
+| **plan_responses** | Going/Maybe/Can't make it or date-option votes |
+| **memory_capsules** | Weekly snapshot and saved highlights |
+| **reports** | Report category, target, reporter, review state, moderation outcome |
+| **user_blocks** | User-level blocks/mutes with defined circle behaviour |
+| **notifications** | Delivery preferences and non-sensitive notification metadata |
+
+Every private record must be scoped to a circle and protected by RLS. Do not rely on a client-supplied circle ID as proof of membership.
+
+---
+
+## 8. Contributor workstreams
+
+| Workstream | Responsibility | Deliverable |
 |---|---|---|
-| Product / UX | Flows, wording, permissions, accessibility | Wireframes and acceptance criteria |
-| Android | Capacitor lifecycle, permissions, signing, releases | Tested Android release pipeline |
-| Backend | Supabase Auth, schema, RLS, realtime, storage | Secure multi-user API/data layer |
-| Frontend | Auth screens, data adapter, sync and error states | Connected app UI |
-| Safety / QA | Threat model, abuse flows, RLS and device tests | Test plan and launch checklist |
+| Product / UX | Three-tab navigation, warm visual system, flows, copy, accessibility | Screens, interaction specs, acceptance criteria |
+| Frontend | Auth screens, Home/Plans/Memories, data adapter, loading/offline states | Connected responsive UI |
+| Backend / Security | Auth, schema, RLS, invitations, retention, moderation | Tested Supabase implementation |
+| Android | Capacitor lifecycle, permissions, secure storage, signing, releases | Installable signed Android builds |
+| QA | Multi-user/device tests, RLS negative tests, backup/restore, accessibility | Repeatable test plan and beta checklist |
+| Documentation | Setup, privacy, contributor guide, release notes | Maintained project docs |
 
-## 5. Suggested GitHub collaboration process
+### Collaboration rules
 
-- Keep `main` stable; work in feature branches such as `feature/auth-signup` or `fix/rls-post-author`.
-- Open a Pull Request for every meaningful change.
-- Require at least one reviewer for auth, RLS, invitations, storage and release workflow changes.
+- Keep **main** stable; use feature branches.
+- Open a pull request for each meaningful change.
 - Link each PR to an issue with scope and acceptance criteria.
-- Add automated checks for lint/build, unit tests, SQL/RLS tests and Android debug build.
-- Do not let multiple contributors independently edit the same schema or release workflow without coordination.
-- Add `CONTRIBUTING.md`, a selected open-source license, issue templates and a security reporting policy before inviting a broad contributor group.
+- Require review for Auth, RLS, invitations, media storage, retention, signing, and release workflow changes.
+- Add CI checks for formatting/linting, build, unit tests, SQL/RLS tests, and Android debug build.
+- Avoid parallel uncoordinated edits to schema, shared data models, and release workflows.
+- Add CONTRIBUTING.md, a suitable open-source license, issue templates, and a private security-reporting route before inviting a wider contributor group.
+- Do not copy proprietary UI, branding, or assets from competing apps. Learn from product patterns, then implement an original Lounge experience.
 
-## 6. First milestone: real private circles
+---
 
-The first release that should be considered a real multi-user beta must satisfy all of these:
+## 9. First beta milestone — definition of done
 
-- [ ] Real account creation, verification, login, logout and recovery.
+The Lounge should not be described as a real private multi-user app until all of the following pass:
+
+- [ ] Real account creation, verification, login, logout, and recovery.
 - [ ] A user can create a circle and become its owner.
-- [ ] A user can generate and revoke a secure invitation.
+- [ ] A user can create, revoke, and securely share an invitation.
 - [ ] A second user can accept an invitation on another phone.
-- [ ] Members see the same posts, replies and reactions across devices.
+- [ ] Members see the same Home posts, replies, reactions, and Plans across devices.
 - [ ] Cross-circle read/write attempts are denied by RLS.
 - [ ] Member capacity and invitation use limits are enforced atomically.
-- [ ] Owners/moderators can report, remove and revoke safely.
-- [ ] Account export/deletion and data-retention rules are documented.
-- [ ] Weekly archival/expiry is server-controlled and tested.
+- [ ] Author identity comes from the authenticated session, not a client selector.
+- [ ] Owners/moderators can report, remove, and revoke safely.
+- [ ] Account export/deletion and retention rules are documented.
+- [ ] Weekly capsule generation and expiry are server-controlled and tested.
+- [ ] Offline, reconnect, loading, empty, and error states work.
 - [ ] A signed Android release can update an earlier installation without losing app data.
+- [ ] The existing warm visual identity is retained and the three-destination navigation is usable on small Android screens.
 
-**Release rule:** Do not describe The Lounge as a secure, private multi-user network until the account, invitation, RLS and cross-circle isolation tests pass.
+**Release rule:** Do not describe The Lounge as secure, private, synchronised, or end-to-end encrypted unless the corresponding implementation and tests actually support that claim.
+
+---
+
+## 10. Reference links
+
+- [BAND on Google Play](https://play.google.com/store/apps/details?id=com.nhn.android.band)
+- [Retro on Google Play](https://play.google.com/store/apps/details?id=io.lonepalm.retro)
+- [WhatsApp Communities overview](https://faq.whatsapp.com/495856382464992/)
+- [WhatsApp guidance on private and safe Communities](https://faq.whatsapp.com/458610306367976/)
+- [Signal group chats](https://support.signal.org/hc/en-us/articles/360007319331-Group-chats)
+- [Signal group links and QR codes](https://support.signal.org/hc/en-us/articles/360051086971-Group-Link-or-QR-code)
+- [Discord Server Setup Guide](https://support.discord.com/hc/en-us/articles/33023827550359-Discord-Server-Setup-Guide)
+- [Circle platform](https://circle.so/platform)
+- [Geneva to Bumble BFF transition — TechCrunch, 18 September 2025](https://techcrunch.com/2025/09/18/bumble-bffs-revamped-app-is-here-focusing-on-friend-groups-and-community-building/)
+- [Bumble BFF regional availability — support update, 9 September 2026](https://support.bumble.com/hc/en-us/articles/30781191036317-Changes-to-Bumble-For-Friends-and-Bumble-BFF-Mode)
+- [Google Play app update requirements](https://support.google.com/googleplay/android-developer/answer/9859350)
