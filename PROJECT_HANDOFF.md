@@ -9,13 +9,40 @@
 
 ---
 
+## Core product direction — do not lose this
+
+**The Lounge exists to help close friends stay updated on one another's availability and spot real opportunities to meet up.** It is not primarily a general social network, a group-chat replacement, or a content feed.
+
+The core user questions are:
+
+1. **What's everyone up to?** Share brief updates so friends understand when someone is busy, free, or unsure.
+2. **When could we meet?** See the circle's weekly availability in one glance and quickly identify days when several friends are free.
+3. **Can we turn that opportunity into a plan?** Create a specific outing only when there is interest, then collect RSVPs.
+
+### Product priorities
+
+- **Weekly availability is a first-class core feature.** It must remain prominent inside Plans; do not replace it with event-only RSVP.
+- **Availability and event attendance are different data.** Availability means "I may be free that day"; an RSVP means "I intend to join this particular outing."
+- **Make the opportunity visible.** Show day-by-day counts and member indicators, highlight days with the strongest overlap, and make it easy to suggest an outing from a promising day. Keep the summary transparent; do not hide how it was calculated.
+- **Make updates effortless.** A member should be able to update a week in under 30 seconds. Use simple day-level states first: Available, Maybe, Unavailable, and Not updated. Consider optional morning/afternoon/evening slots only if real users need them.
+- **Start each week fresh.** Do not silently carry availability forward. A "copy last week" action may be offered, but the member must review and confirm it.
+- **Respect uncertainty and privacy.** Not updated is not the same as unavailable. Members edit only their own availability. Do not expose detailed personal schedules or location unless deliberately shared.
+- **The UI must work at a glance.** Prioritise clear weekly rows/columns, readable day labels, simple counts, familiar avatar indicators, and one obvious action. Avoid dense calendars, nested menus, dashboards, or unnecessary charts.
+- **Keep the comfy visual identity.** Preserve the warm cream, sage, paper, and soft-wood aesthetic. Simplify the layout; do not replace it with a generic corporate calendar or loud social-media interface.
+
+### Product test
+
+A close friend should be able to open the app, understand who is free this week, identify the most promising day to meet, and update their own availability without instructions. If a proposed feature makes this basic task slower or harder, it should not be prioritised.
+
+---
+
 ## 1. Product vision
 
 ### What The Lounge is
 
 The Lounge is a small, invite-only home for an existing circle of friends, family, or a close-knit group. It should make it easier to keep up with one another, make simple plans, and preserve a few good memories without the pressure and noise of mainstream social media.
 
-**Product promise:** private circles, familiar people, easy plans, and small moments worth keeping.
+**Product promise:** help close friends keep one another updated, see weekly availability at a glance, and turn shared free time into simple meetups. Private circles, familiar people, and a few meaningful memories support that core job.
 
 ### What The Lounge is not
 
@@ -69,7 +96,7 @@ No single comparator is the exact product to copy. The best fit is a deliberatel
 - **Signal's privacy mindset**, without claiming its encryption architecture.
 - **WhatsApp's familiarity**, so inviting and onboarding friends feels effortless.
 
-The Lounge's differentiator should be the combination of **a quiet circle feed + simple plans + a gentle memory ritual**, in a warm interface with no public discovery or engagement pressure.
+The Lounge's differentiator should be **quick friend updates + a glanceable weekly availability board + simple outing coordination**, supported by a warm interface and an optional memory ritual. The weekly availability board is a core product surface, not a secondary calendar feature.
 
 ---
 
@@ -93,17 +120,24 @@ The shared living room.
 
 #### 2. Plans
 
-A lightweight way to turn “we should meet” into a real plan.
+The weekly availability board is the primary view inside Plans. Specific outings are a follow-on action, not a replacement for the weekly board.
 
-- Suggest a meal, coffee, outing, game, or other activity.
-- Date/time options and a simple availability poll.
-- RSVP: Going, Maybe, Can't make it.
-- Optional location/meeting note.
-- One clear event owner and event status.
-- Optional reminder with per-circle quiet hours.
-- Show upcoming plans first; past plans can move to Memories.
+**Weekly availability — always visible first**
+- Show the current week by day with member avatars/initials and clear counts.
+- Let each member mark each day Available, Maybe, or Unavailable; show Not updated separately.
+- Make it obvious which days have the strongest overlap so friends can spot meet-up opportunities immediately.
+- Allow one-tap day-level updates and an optional "copy last week" action that requires review and confirmation.
+- Start with day-level availability. Add optional morning/afternoon/evening slots only if real groups request them.
+- Start a new week with fresh Not updated states; never silently copy previous availability.
 
-Do not build a full calendar suite in the first iteration. Start with one event card and a simple availability/RSVP flow.
+**Outings — created when a suitable opportunity appears**
+- Suggest a meal, coffee, outing, game, or other activity from a promising day.
+- Add date/time options and an optional location/meeting note.
+- Collect a separate RSVP: Going, Maybe, Can't make it.
+- Show the event owner, status, and any reminder with per-circle quiet hours.
+- Show upcoming outings after the availability overview; past outings can move to Memories.
+
+Do not build a full calendar suite in the first iteration. The main job is to see the weekly overlap quickly; event details should stay lightweight.
 
 #### 3. Memories
 
@@ -136,7 +170,8 @@ Keep settings out of the main navigation. Put them behind the circle menu or pro
 | 2–30 member capacity | **Keep — core for now** | Enforce on the server and re-evaluate only if real groups need a different range. |
 | Feed with replies | **Keep — core** | Chronological, lightweight, no ranking or engagement metrics. |
 | Reactions | **Keep, simplify** | Small expressive set; prevent duplicate reactions from the same member. Do not display popularity rankings. |
-| Outing planner | **Keep — core** | Evolve into Plans with date options, availability, RSVP, and optional reminders. |
+| Weekly outing availability | **Keep — core / first-class** | Show day-by-day Available / Maybe / Unavailable / Not updated states and member overlap at a glance. This is not interchangeable with event RSVP. |
+| Specific outing planner | **Keep — supporting core** | Create a lightweight outing from a promising day; collect separate Going / Maybe / Can't make it RSVPs. |
 | Noticeboard | **Fold into Home** | One or two pinned notices; do not create another top-level destination. |
 | Weekly Memory Capsule | **Keep — signature feature** | Make it a gentle recap, not a surprise destructive wipe. |
 | Manual backup/export | **Keep — safety feature** | Add cloud export later; validate imports and warn before overwriting. |
@@ -144,7 +179,7 @@ Keep settings out of the main navigation. Put them behind the circle menu or pro
 | Member avatar customisation | **Keep, simplify** | Friendly preset avatars and a small set of colours are enough for the first release. |
 | Voice input | **Defer** | Not core to the product; add only after accessibility and device-permission flows are tested. |
 | Anonymous/quiet suggestions | **Later experiment** | Only if a real circle requests it; provide clear rules against abuse. |
-| Circle presence/status | **Fold into Plans** | Availability should be attached to a plan, not a permanent online-status signal. |
+| Circle presence/status | **Do not add permanent online status** | Keep availability as a weekly planning signal, not a real-time presence tracker. |
 | Direct messages | **Do not build initially** | Members can use an existing messenger for private one-to-one conversation. |
 | Public discovery/search | **Do not build** | Conflicts with the trusted-circle premise. |
 | Public profiles/followers | **Do not build** | Not part of the product promise. |
@@ -180,14 +215,17 @@ Retain the friendly, relaxed visual language, but improve hierarchy and mobile e
 
 1. **Reduce visible controls.** The top bar should show the circle identity/switcher and the user's profile. Put language, backup, invites, and administrative actions in menus.
 2. **Use three primary destinations only:** Home, Plans, Memories.
-3. **Make one action visually primary on each screen.** For example, “Share an update” on Home and “Suggest a plan” on Plans.
-4. **Avoid a dashboard full of panels.** Prioritise the feed; show only one pinned notice and the next upcoming plan as supporting content.
-5. **Keep spacing generous.** Use clear card groupings, readable line lengths, and comfortable touch targets.
-6. **Keep the colour palette quiet.** No neon gradients, harsh black backgrounds, or excessive coloured badges.
-7. **Use plain language.** Friendly English and natural Chinese; avoid enterprise terminology such as workspace, engagement, channel management, or member analytics.
-8. **Respect reduced motion and text scaling.** Animation must be subtle and non-essential.
-9. **Design mobile first.** Bottom navigation, safe-area padding, keyboard-safe composer, and touch-friendly dialogs.
-10. **Keep desktop usable.** Use the same information architecture with a restrained max-width layout, not a separate complex dashboard.
+3. **Make Plans glanceable.** Weekly availability must be the first and most prominent content in Plans, with days, member indicators, counts, and promising overlap visible without opening a detail screen.
+4. **Keep weekly updates fast.** A member should update their availability in under 30 seconds using simple taps; don't require a full calendar form.
+5. **Keep event RSVP visually separate.** Being free on Saturday is not the same as committing to Saturday dinner.
+6. **Make one action visually primary on each screen.** For example, “Share an update” on Home and “Suggest an outing” from the weekly board.
+7. **Avoid a dashboard full of panels.** Prioritise the feed on Home and the weekly availability overview on Plans; supporting content stays secondary.
+8. **Keep spacing generous.** Use clear card groupings, readable line lengths, and comfortable touch targets.
+9. **Keep the colour palette quiet.** No neon gradients, harsh black backgrounds, or excessive coloured badges.
+10. **Use plain language.** Friendly English and natural Chinese; avoid enterprise terminology such as workspace, engagement, channel management, or member analytics.
+11. **Respect reduced motion and text scaling.** Animation must be subtle and non-essential.
+12. **Design mobile first.** Bottom navigation, safe-area padding, keyboard-safe composer, and touch-friendly dialogs.
+13. **Keep desktop usable.** Use the same information architecture with a restrained max-width layout, not a separate complex dashboard.
 
 ### Visual acceptance checks
 
@@ -213,7 +251,7 @@ Implemented in the prototype:
 - Chinese / English interface.
 - Demo member profiles, avatars, and identity switching.
 - Posts, categories, search, replies, and toggleable reactions.
-- Outing availability planner.
+- Weekly outing availability planner (local prototype data only; keep as a first-class product feature).
 - Persistent noticeboard and suggested get-togethers.
 - Weekly local archive / Memory Capsule behavior.
 - JSON backup export/import with version, size, and structural checks.
@@ -318,15 +356,38 @@ An invite-only app is not automatically safe. Safety controls are required befor
 - Keep notifications privacy-conscious; hide post content and sensitive circle details on lock screens by default.
 - Do not market the app as end-to-end encrypted. Current architecture does not implement E2EE.
 
-### P1 — Plans and real-world coordination
+### P0 — Weekly availability board (core product requirement)
 
-- Replace the prototype's broad availability screen with a simple Plans flow.
+This is a defining feature of The Lounge. Do not defer it behind event RSVP or replace it with a normal calendar.
+
+- Connect weekly availability to authenticated members and the active circle.
+- Store one member-owned status per circle, member, and local date (or an equivalent week/day structure).
+- Support Available, Maybe, Unavailable, and Not updated as distinct states.
+- Reset the board for each new week using the circle's configured timezone; do not silently carry states forward.
+- Show day-by-day member indicators and counts, with the highest-overlap days easy to spot.
+- Make individual updates quick and mobile-friendly; aim for fewer than 30 seconds for a normal weekly update.
+- Add optional copy-from-last-week only with explicit review and confirmation.
+- Do not infer availability from online status, last seen, calendar access, or lack of response.
+- Ensure members can edit only their own status; enforce this in RLS/server logic.
+- Do not expose precise schedules, work calendars, locations, or reasons for being unavailable unless a member chooses to share them.
+- Handle circle timezones and daylight-saving changes consistently.
+
+**Acceptance tests**
+- A member can update the week's availability in under 30 seconds on a small Android screen.
+- Not updated is displayed separately from Unavailable.
+- A member cannot change another member's availability through UI manipulation or direct API calls.
+- The new week starts with fresh states; prior states remain available only if the product's retention policy permits history.
+- A member can see which days have the strongest overlap without opening each member's profile.
+
+### P1 — Specific outings and real-world coordination
+
+- Let a member create an outing from a promising day on the weekly board.
 - Create an event with title, date/time options, optional location, creator, and status.
-- Support Going / Maybe / Can't make it.
-- Allow members to vote on possible dates.
+- Keep event RSVP separate from weekly availability: Going / Maybe / Can't make it.
+- Allow members to vote on possible dates when the date is not settled.
 - Add per-circle reminder preferences and quiet hours.
 - Handle time zones and daylight-saving changes correctly.
-- Keep the event history lightweight; move completed plans into Memories.
+- Keep the event history lightweight; move completed outings into Memories.
 
 ### P1 — Weekly memories and retention
 
@@ -379,8 +440,9 @@ Use relational records with circle-scoped ownership and explicit access control.
 | **replies** | Reply linked to a post, circle, and authenticated author |
 | **reactions** | Unique reaction keyed by post, user, and reaction type |
 | **notices** | Small number of pinned circle reminders |
-| **plans** | Event details, date options, status, optional location |
-| **plan_responses** | Going/Maybe/Can't make it or date-option votes |
+| **weekly_availability** | Member-owned availability status by circle and local week/day; distinct from event RSVP |
+| **plans** | Specific outing details, date options, status, optional location |
+| **plan_responses** | Going/Maybe/Can't make it or date-option votes for a specific outing |
 | **memory_capsules** | Weekly snapshot and saved highlights |
 | **reports** | Report category, target, reporter, review state, moderation outcome |
 | **user_blocks** | User-level blocks/mutes with defined circle behaviour |
@@ -422,7 +484,11 @@ The Lounge should not be described as a real private multi-user app until all of
 - [ ] A user can create a circle and become its owner.
 - [ ] A user can create, revoke, and securely share an invitation.
 - [ ] A second user can accept an invitation on another phone.
-- [ ] Members see the same Home posts, replies, reactions, and Plans across devices.
+- [ ] Members see the same Home posts, replies, reactions, weekly availability, and Plans across devices.
+- [ ] The weekly availability board shows Available, Maybe, Unavailable, and Not updated distinctly.
+- [ ] Members can identify the most promising day to meet at a glance.
+- [ ] Updating a week's availability takes less than 30 seconds in normal use.
+- [ ] Weekly availability is separate from RSVP to a specific outing.
 - [ ] Cross-circle read/write attempts are denied by RLS.
 - [ ] Member capacity and invitation use limits are enforced atomically.
 - [ ] Author identity comes from the authenticated session, not a client selector.
