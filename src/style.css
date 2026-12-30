@@ -1,5 +1,50 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap');
 
+:root[data-theme="night"] {
+  color-scheme: dark; --bg:#18231f; --paper:#202e28; --paper-2:#26372f; --sand:#34443a;
+  --sand-deep:#596a50; --ink:#e8e7d9; --muted:#b1b7a6; --accent:#8db59a; --accent-2:#a5c8aa;
+  --line:#405247; --danger:#d27a70; --shadow:0 14px 45px rgba(0,0,0,.22);
+}
+:root[data-theme="night"] body { color:var(--ink); background:radial-gradient(circle at 8% 0%,rgba(105,139,116,.13),transparent 27rem),var(--bg); }
+:root[data-theme="night"] .topbar { background:rgba(32,46,40,.9); border-color:var(--line); }
+:root[data-theme="night"] .brand-mark { color:#18231f; background:#a5c8aa; }
+:root[data-theme="night"] .hero-card { border-color:#526b58; background:linear-gradient(115deg,#465d4c 0%,#344d40 57%,#293d35 100%); }
+:root[data-theme="night"] .hero-copy .eyebrow { color:rgba(239,242,225,.72); }
+:root[data-theme="night"] .hero-copy h1 { color:#f0efdf; }
+:root[data-theme="night"] .hero-copy p { color:rgba(240,239,223,.82); }
+:root[data-theme="night"] .hero-meta span { color:#e6eadb; background:rgba(18,29,24,.28); border-color:rgba(240,239,223,.2); }
+:root[data-theme="night"] .hero-person { color:#f0efdf; }
+:root[data-theme="night"] .hero-person:hover,:root[data-theme="night"] .hero-person.is-me { background:rgba(18,29,24,.25); border-color:rgba(240,239,223,.22); }
+:root[data-theme="night"] .more-members { color:#e8e7d9; background:rgba(18,29,24,.45); }
+:root[data-theme="night"] .tab:hover { background:#34443a; }
+:root[data-theme="night"] .tab.active { color:#18231f; background:#a5c8aa; }
+:root[data-theme="night"] .tab-secondary { color:#c1d9c5; background:var(--paper); }
+:root[data-theme="night"] .post-content { color:#e3e5d9; }
+:root[data-theme="night"] .member-row:hover,:root[data-theme="night"] .member-row.current,:root[data-theme="night"] .notice-item,:root[data-theme="night"] .invite-note { background:#293a31; }
+:root[data-theme="night"] .count-pill,:root[data-theme="night"] .category-tag,:root[data-theme="night"] .demo-warning { color:#d9d7c6; background:#39493d; }
+:root[data-theme="night"] .app-dialog { color:var(--ink); background:var(--paper); border-color:var(--line); }
+:root[data-theme="night"] .dialog-head h2,:root[data-theme="night"] .dialog-form label { color:var(--ink); }
+:root[data-theme="night"] .mini-avatar,:root[data-theme="night"] .post-avatar,:root[data-theme="night"] .member-avatar { background:#35473c; border-color:var(--line); }
+:root[data-theme="night"] .toast { color:#18231f; background:#dce9d8; }
+:root[data-theme="night"] .availability-dot { color:#e8e7d9; }
+:root[data-theme="night"] .availability-dot.on { color:#18231f; background:#a5c8aa; border-color:#a5c8aa; }
+.ambient-scene { position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:0; }
+.ambient-scene span { position:absolute; left:var(--x); top:-12vh; width:var(--size); height:var(--size); border-radius:50%; opacity:0; background:#d6b66e; box-shadow:0 0 10px 2px rgba(221,190,112,.28); animation:firefly-drift var(--duration) linear infinite; animation-delay:var(--delay); }
+.ambient-scene span:nth-child(1) { --x:8%; --size:4px; --duration:19s; --delay:-7s; }
+.ambient-scene span:nth-child(2) { --x:21%; --size:3px; --duration:24s; --delay:-15s; }
+.ambient-scene span:nth-child(3) { --x:38%; --size:5px; --duration:21s; --delay:-3s; }
+.ambient-scene span:nth-child(4) { --x:57%; --size:3px; --duration:26s; --delay:-19s; }
+.ambient-scene span:nth-child(5) { --x:72%; --size:4px; --duration:22s; --delay:-11s; }
+.ambient-scene span:nth-child(6) { --x:89%; --size:5px; --duration:25s; --delay:-5s; }
+.ambient-scene span:nth-child(7) { --x:31%; --size:3px; --duration:28s; --delay:-23s; }
+.ambient-scene span:nth-child(8) { --x:81%; --size:3px; --duration:20s; --delay:-14s; }
+@keyframes firefly-drift { 0%{transform:translate3d(0,-8vh,0);opacity:0} 12%{opacity:.38} 45%{transform:translate3d(28px,48vh,0);opacity:.2} 78%{opacity:.48} 100%{transform:translate3d(-18px,112vh,0);opacity:0} }
+:root[data-theme="night"] .ambient-scene span { width:2px; height:2px; border-radius:0; background:#e6e9ff; box-shadow:0 0 8px 2px rgba(186,202,255,.65); animation-name:shooting-star; }
+:root[data-theme="night"] .ambient-scene span:nth-child(2n) { animation-name:firefly-drift; }
+@keyframes shooting-star { 0%{transform:translate3d(0,-8vh,0) rotate(-25deg);opacity:0} 12%{opacity:.7} 22%{transform:translate3d(65px,25vh,0) rotate(-25deg);opacity:.45} 100%{transform:translate3d(180px,110vh,0) rotate(-25deg);opacity:0} }
+#app { position:relative; z-index:1; }
+@media (prefers-reduced-motion:reduce) { .ambient-scene { display:none; } }
+
 :root {
   color-scheme: light;
   --bg: #f6f1e7;
