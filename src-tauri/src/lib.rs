@@ -1,3 +1,5 @@
+//! Tauri IPC entry point. Keep commands thin; place product rules in domain modules.
+
 mod availability;
 
 use availability::{
