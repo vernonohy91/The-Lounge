@@ -1,7 +1,7 @@
 {
   "name": "the-lounge",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
@@ -9,14 +9,22 @@
     "preview": "vite preview --host 0.0.0.0",
     "android:sync": "npm run build && cap sync android",
     "android:open": "cap open android",
-    "preview:standalone": "node scripts/make-standalone-preview.mjs"
+    "preview:standalone": "node scripts/make-standalone-preview.mjs",
+    "tauri": "tauri",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build",
+    "tauri:android:init": "tauri android init",
+    "tauri:android:dev": "tauri android dev --open",
+    "tauri:android:build": "tauri android build --debug --apk --target aarch64"
   },
   "dependencies": {
     "@capacitor/android": "9.2.1",
-    "@capacitor/core": "9.2.1"
+    "@capacitor/core": "9.2.1",
+    "@tauri-apps/api": "^2.0.0"
   },
   "devDependencies": {
     "@capacitor/cli": "9.2.1",
+    "@tauri-apps/cli": "^2.0.0",
     "vite": "8.4.6",
     "typescript": "^5.9.3"
   }
