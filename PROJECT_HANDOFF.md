@@ -2,7 +2,7 @@
 
 **Repository:** https://github.com/vernonohy91/The-Lounge  
 **Document reviewed:** 29 December 2026  
-**Current release stage:** v0.1.0 local prototype  
+**Current release stage:** v0.1.0 local prototype; Rust/Tauri proof-of-concept on `migration/rust-tauri`  
 **Product direction:** a calm, private digital living room for small groups of people who already know one another.
 
 > This is the product and engineering source of truth for contributors. Distinguish implemented, scaffolded, and planned work. Do not describe a prototype feature as secure or production-ready until its acceptance tests pass.
@@ -33,6 +33,52 @@ The core user questions are:
 ### Product test
 
 A close friend should be able to open the app, understand who is free this week, identify the most promising day to meet, and update their own availability without instructions. If a proposed feature makes this basic task slower or harder, it should not be prioritised.
+
+---
+
+## Rust / Android migration status and required engineering mechanics
+
+The Rust migration is intentionally isolated on **`migration/rust-tauri`**. The stable `main` branch remains the existing Vite + Capacitor prototype until the new path is built, installed, and regression-tested.
+
+### Current migration scaffold
+
+- Tauri 2 configuration and Rust crate are under `src-tauri/`.
+- The existing HTML/CSS/Vite frontend remains in place to preserve the comfy UI.
+- `src-tauri/src/availability.rs` contains pure Rust weekly-availability domain logic and unit tests.
+- `src-tauri/src/lib.rs` contains thin Tauri IPC command wrappers.
+- `src/native/tauri.js` is the only intended JavaScript-to-Rust bridge.
+- Separate GitHub workflows are provided for Rust checks and an ARM64 Android debug APK.
+- Capacitor remains on the migration branch as a temporary comparison path; do not remove it yet.
+
+**Important status:** this is a migration foundation, not a completed Rust rewrite. The current frontend's availability screen has not yet been switched to the Rust command, Supabase is not connected, and the Tauri Android output must pass GitHub Actions and a physical-device test before it is treated as working.
+
+### Mandatory structure for future contributors
+
+Use the same predictable structure for new work:
+
+- **Rust domain modules** (`src-tauri/src/*.rs`): pure business rules and typed models. Keep them independent of Tauri, UI, network, database, and filesystem.
+- **Tauri commands** (`src-tauri/src/lib.rs` or a small commands module): thin IPC boundary only. Parse/validate untrusted input, call domain functions, return serializable DTOs.
+- **Frontend bridge** (`src/native/*.js`): centralise native invoke calls here. Do not scatter Tauri `invoke()` calls throughout UI code.
+- **Frontend UI** (`src/main.js`, `src/style.css`): presentation, accessibility, and user interaction. Do not duplicate authoritative business rules already owned by Rust.
+- **Tests**: place domain unit tests next to the module; add integration/parity tests before replacing an existing frontend calculation.
+- **Backend**: when cloud sync is introduced, Supabase Auth, PostgreSQL constraints, trusted functions, and RLS remain authoritative for account identity and circle membership. Rust on the phone is not a substitute for server authorization.
+
+### Required implementation mechanics
+
+1. Prefer small modules by domain (availability, plans, retention, backup) over one large Rust file.
+2. Use typed enums for finite states; current availability wire states are `available`, `maybe`, and `unavailable`. Missing status means `not_updated`.
+3. Availability is member-owned and scoped to a circle + local date. It is not an event RSVP.
+4. Keep Tauri commands thin and domain functions deterministic. No business logic in commands or UI event handlers.
+5. Validate every IPC payload at the Rust boundary, including IDs, lengths, allowed dates, duplicates, member limits, and collection sizes.
+6. Use `Result` for recoverable errors. Do not panic on user input. Avoid `unwrap()`/ `expect()` in production paths.
+7. Avoid `unsafe`; any exception requires written justification and explicit review.
+8. Keep dependencies minimal and commit `Cargo.lock` for the application.
+9. Run `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test`, and `npm run build` before opening a PR.
+10. Keep Tauri capabilities and CSP restrictive. Do not add shell, filesystem, process, unrestricted URL, or broad network permissions without a feature-specific security review.
+11. Do not remove Capacitor, change the application ID, or rotate the Android signing key during this proof-of-concept.
+12. Do not merge the migration into `main` until the Tauri Android build succeeds, the APK installs and opens on a physical ARM64 device, current UI behavior is regression-tested, and a reviewer approves the migration.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [docs/RUST_MIGRATION.md](docs/RUST_MIGRATION.md) for the step-by-step developer rules.
 
 ---
 
