@@ -28,7 +28,7 @@ Do not start a second application architecture, introduce another state-manageme
    - `cd src-tauri && cargo test`
    - `npm run build`
 9. Keep dependencies minimal. Add a dependency only when the standard library or an existing crate is insufficient; explain security/maintenance impact in the PR.
-10. Commit `Cargo.lock` for this application. Review dependency updates deliberately; do not use floating Git dependencies.
+10. Commit both `package-lock.json` and `src-tauri/Cargo.lock`. This initial migration scaffold does not yet include either lockfile; the first developer setting up the branch should run `npm install` and `cd src-tauri && cargo generate-lockfile`, review and commit both lockfiles, then change CI to use `npm ci` and `cargo test --locked` / `cargo clippy --locked`. Review dependency updates deliberately; do not use floating Git dependencies.
 
 ## Frontend/native boundary
 
