@@ -58,7 +58,9 @@ pub fn summarize_weekly_availability(
     entries: &[AvailabilityEntry],
 ) -> Result<WeeklyAvailabilitySummary, String> {
     if member_ids.is_empty() || member_ids.len() > MAX_MEMBERS {
-        return Err(format!("A circle must contain between 1 and {MAX_MEMBERS} members."));
+        return Err(format!(
+            "A circle must contain between 1 and {MAX_MEMBERS} members."
+        ));
     }
 
     let mut known_members = HashSet::with_capacity(member_ids.len());
@@ -83,8 +85,7 @@ pub fn summarize_weekly_availability(
     }
 
     let mut counts: Vec<DayCounts> = (0..7).map(|_| DayCounts::default()).collect();
-    let mut seen_member_dates: HashSet<(String, NaiveDate)> =
-        HashSet::with_capacity(entries.len());
+    let mut seen_member_dates: HashSet<(String, NaiveDate)> = HashSet::with_capacity(entries.len());
 
     for entry in entries {
         let member_id = entry.member_id.trim();
@@ -128,11 +129,7 @@ pub fn summarize_weekly_availability(
         })
         .collect();
 
-    let best_available_count = days
-        .iter()
-        .map(|day| day.available)
-        .max()
-        .unwrap_or(0);
+    let best_available_count = days.iter().map(|day| day.available).max().unwrap_or(0);
 
     let best_dates = if best_available_count == 0 {
         Vec::new()
@@ -208,7 +205,11 @@ mod tests {
     #[test]
     fn rejects_non_member_entries() {
         let members = vec!["a".to_string()];
-        let entries = vec![entry("outsider", "2026-12-28", AvailabilityStatus::Available)];
+        let entries = vec![entry(
+            "outsider",
+            "2026-12-28",
+            AvailabilityStatus::Available,
+        )];
         let result = summarize_weekly_availability("2026-12-28", &members, &entries);
         assert!(result.is_err());
     }
