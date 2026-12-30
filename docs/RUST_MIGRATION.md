@@ -68,6 +68,21 @@ npm run tauri:android:build -- --ci
 
 The Tauri CLI also supports AAB output; use `tauri android build --aab` when the release setup is ready. Refer to the official CLI reference for the current options.
 
+## Dependency lockfiles
+
+The first scaffold does not yet commit `package-lock.json` or `src-tauri/Cargo.lock`. Before treating the branch as reproducible, the first local setup contributor must generate and commit both:
+
+```powershell
+npm install
+cd src-tauri
+cargo generate-lockfile
+cargo fmt
+cargo test
+cargo clippy --all-targets -- -D warnings
+```
+
+After the lockfiles are committed, update CI to use `npm ci` and Cargo's `--locked` flag. Review lockfile changes as part of dependency-update PRs.
+
 ## Required checks
 
 ```powershell
