@@ -29,7 +29,7 @@
 :root[data-theme="night"] .availability-dot { color:#e8e7d9; }
 :root[data-theme="night"] .availability-dot.on { color:#18231f; background:#a5c8aa; border-color:#a5c8aa; }
 .ambient-scene { position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:0; }
-.ambient-scene span { position:absolute; left:var(--x); top:-12vh; width:var(--size); height:var(--size); border-radius:50%; opacity:0; background:#d6b66e; box-shadow:0 0 10px 2px rgba(221,190,112,.28); animation:firefly-drift var(--duration) linear infinite; animation-delay:var(--delay); }
+.ambient-scene span { position:absolute; left:var(--x); top:-12vh; width:var(--size); height:calc(var(--size) * 1.7); border-radius:100% 0 100% 0; opacity:0; background:#a8b982; box-shadow:0 0 9px 2px rgba(143,166,105,.2); animation:firefly-drift var(--duration) linear infinite; animation-delay:var(--delay); }
 .ambient-scene span:nth-child(1) { --x:8%; --size:4px; --duration:19s; --delay:-7s; }
 .ambient-scene span:nth-child(2) { --x:21%; --size:3px; --duration:24s; --delay:-15s; }
 .ambient-scene span:nth-child(3) { --x:38%; --size:5px; --duration:21s; --delay:-3s; }
@@ -242,6 +242,7 @@ textarea::placeholder, input::placeholder { color: #a39b8b; }
 .copy-field { display: flex; gap: 7px; }
 .copy-field input { min-width: 0; font: 700 13px 'DM Sans', sans-serif; letter-spacing: .04em; }
 .demo-warning { padding: 10px; border-radius: 10px; background: #faf1dc; color: #796742; font-size: 10px; line-height: 1.6; }
+.theme-toggle { gap:6px; }
 .color-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 7px; }
 .color-grid label { display: grid; gap: 6px; color: var(--muted); font-size: 9px; font-weight: 800; }
 .color-grid input { width: 100%; height: 34px; border: 1px solid var(--line); border-radius: 9px; background: var(--paper-2); padding: 2px; }
@@ -266,6 +267,8 @@ textarea::placeholder, input::placeholder { color: #a39b8b; }
   .circle-picker select { max-width: 105px; padding: 7px 22px 7px 9px; font-size: 10px; }
   .member-count { padding: 7px 8px; font-size: 9px; }
   .language-button { padding: 8px 10px; }
+  .theme-toggle span { display:none; }
+  .theme-toggle { padding:8px 10px; }
   .top-actions [data-action="install"] { display: none; }
   .avatar-button { width: 36px; height: 36px; border-radius: 12px; }
   .app-main { padding: 15px 12px 26px; }
