@@ -1,9 +1,7 @@
 mod availability;
 
 use availability::{
-    summarize_weekly_availability as summarize_week,
-    AvailabilityEntry,
-    WeeklyAvailabilitySummary,
+    summarize_weekly_availability as summarize_week, AvailabilityEntry, WeeklyAvailabilitySummary,
 };
 use serde::Serialize;
 
