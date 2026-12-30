@@ -1,4 +1,4 @@
-const CACHE_NAME = 'the-lounge-shell-v1';
+const CACHE_NAME = 'the-lounge-shell-v2';
 const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icons/lounge.svg', './icons/lounge-192.png', './icons/lounge-512.png'];
 
 self.addEventListener('install', (event) => {
