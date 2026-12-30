@@ -7,6 +7,51 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap');
 
+:root[data-theme="night"] {
+  color-scheme: dark; --bg:#18231f; --paper:#202e28; --paper-2:#26372f; --sand:#34443a;
+  --sand-deep:#596a50; --ink:#e8e7d9; --muted:#b1b7a6; --accent:#8db59a; --accent-2:#a5c8aa;
+  --line:#405247; --danger:#d27a70; --shadow:0 14px 45px rgba(0,0,0,.22);
+}
+:root[data-theme="night"] body { color:var(--ink); background:radial-gradient(circle at 8% 0%,rgba(105,139,116,.13),transparent 27rem),var(--bg); }
+:root[data-theme="night"] .topbar { background:rgba(32,46,40,.9); border-color:var(--line); }
+:root[data-theme="night"] .brand-mark { color:#18231f; background:#a5c8aa; }
+:root[data-theme="night"] .hero-card { border-color:#526b58; background:linear-gradient(115deg,#465d4c 0%,#344d40 57%,#293d35 100%); }
+:root[data-theme="night"] .hero-copy .eyebrow { color:rgba(239,242,225,.72); }
+:root[data-theme="night"] .hero-copy h1 { color:#f0efdf; }
+:root[data-theme="night"] .hero-copy p { color:rgba(240,239,223,.82); }
+:root[data-theme="night"] .hero-meta span { color:#e6eadb; background:rgba(18,29,24,.28); border-color:rgba(240,239,223,.2); }
+:root[data-theme="night"] .hero-person { color:#f0efdf; }
+:root[data-theme="night"] .hero-person:hover,:root[data-theme="night"] .hero-person.is-me { background:rgba(18,29,24,.25); border-color:rgba(240,239,223,.22); }
+:root[data-theme="night"] .more-members { color:#e8e7d9; background:rgba(18,29,24,.45); }
+:root[data-theme="night"] .tab:hover { background:#34443a; }
+:root[data-theme="night"] .tab.active { color:#18231f; background:#a5c8aa; }
+:root[data-theme="night"] .tab-secondary { color:#c1d9c5; background:var(--paper); }
+:root[data-theme="night"] .post-content { color:#e3e5d9; }
+:root[data-theme="night"] .member-row:hover,:root[data-theme="night"] .member-row.current,:root[data-theme="night"] .notice-item,:root[data-theme="night"] .invite-note { background:#293a31; }
+:root[data-theme="night"] .count-pill,:root[data-theme="night"] .category-tag,:root[data-theme="night"] .demo-warning { color:#d9d7c6; background:#39493d; }
+:root[data-theme="night"] .app-dialog { color:var(--ink); background:var(--paper); border-color:var(--line); }
+:root[data-theme="night"] .dialog-head h2,:root[data-theme="night"] .dialog-form label { color:var(--ink); }
+:root[data-theme="night"] .mini-avatar,:root[data-theme="night"] .post-avatar,:root[data-theme="night"] .member-avatar { background:#35473c; border-color:var(--line); }
+:root[data-theme="night"] .toast { color:#18231f; background:#dce9d8; }
+:root[data-theme="night"] .availability-dot { color:#e8e7d9; }
+:root[data-theme="night"] .availability-dot.on { color:#18231f; background:#a5c8aa; border-color:#a5c8aa; }
+.ambient-scene { position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:0; }
+.ambient-scene span { position:absolute; left:var(--x); top:-12vh; width:var(--size); height:calc(var(--size) * 1.7); border-radius:100% 0 100% 0; opacity:0; background:#a8b982; box-shadow:0 0 9px 2px rgba(143,166,105,.2); animation:firefly-drift var(--duration) linear infinite; animation-delay:var(--delay); }
+.ambient-scene span:nth-child(1) { --x:8%; --size:4px; --duration:19s; --delay:-7s; }
+.ambient-scene span:nth-child(2) { --x:21%; --size:3px; --duration:24s; --delay:-15s; }
+.ambient-scene span:nth-child(3) { --x:38%; --size:5px; --duration:21s; --delay:-3s; }
+.ambient-scene span:nth-child(4) { --x:57%; --size:3px; --duration:26s; --delay:-19s; }
+.ambient-scene span:nth-child(5) { --x:72%; --size:4px; --duration:22s; --delay:-11s; }
+.ambient-scene span:nth-child(6) { --x:89%; --size:5px; --duration:25s; --delay:-5s; }
+.ambient-scene span:nth-child(7) { --x:31%; --size:3px; --duration:28s; --delay:-23s; }
+.ambient-scene span:nth-child(8) { --x:81%; --size:3px; --duration:20s; --delay:-14s; }
+@keyframes firefly-drift { 0%{transform:translate3d(0,-8vh,0);opacity:0} 12%{opacity:.38} 45%{transform:translate3d(28px,48vh,0);opacity:.2} 78%{opacity:.48} 100%{transform:translate3d(-18px,112vh,0);opacity:0} }
+:root[data-theme="night"] .ambient-scene span { width:2px; height:2px; border-radius:0; background:#e6e9ff; box-shadow:0 0 8px 2px rgba(186,202,255,.65); animation-name:shooting-star; }
+:root[data-theme="night"] .ambient-scene span:nth-child(2n) { animation-name:firefly-drift; }
+@keyframes shooting-star { 0%{transform:translate3d(0,-8vh,0) rotate(-25deg);opacity:0} 12%{opacity:.7} 22%{transform:translate3d(65px,25vh,0) rotate(-25deg);opacity:.45} 100%{transform:translate3d(180px,110vh,0) rotate(-25deg);opacity:0} }
+#app { position:relative; z-index:1; }
+@media (prefers-reduced-motion:reduce) { .ambient-scene { display:none; } }
+
 :root {
   color-scheme: light;
   --bg: #f6f1e7;
@@ -204,6 +249,7 @@ textarea::placeholder, input::placeholder { color: #a39b8b; }
 .copy-field { display: flex; gap: 7px; }
 .copy-field input { min-width: 0; font: 700 13px 'DM Sans', sans-serif; letter-spacing: .04em; }
 .demo-warning { padding: 10px; border-radius: 10px; background: #faf1dc; color: #796742; font-size: 10px; line-height: 1.6; }
+.theme-toggle { gap:6px; }
 .color-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 7px; }
 .color-grid label { display: grid; gap: 6px; color: var(--muted); font-size: 9px; font-weight: 800; }
 .color-grid input { width: 100%; height: 34px; border: 1px solid var(--line); border-radius: 9px; background: var(--paper-2); padding: 2px; }
@@ -228,6 +274,8 @@ textarea::placeholder, input::placeholder { color: #a39b8b; }
   .circle-picker select { max-width: 105px; padding: 7px 22px 7px 9px; font-size: 10px; }
   .member-count { padding: 7px 8px; font-size: 9px; }
   .language-button { padding: 8px 10px; }
+  .theme-toggle span { display:none; }
+  .theme-toggle { padding:8px 10px; }
   .top-actions [data-action="install"] { display: none; }
   .avatar-button { width: 36px; height: 36px; border-radius: 12px; }
   .app-main { padding: 15px 12px 26px; }
@@ -376,7 +424,7 @@ function sampleCircle() {
 
 function freshStore() {
   const circle = sampleCircle();
-  return { schemaVersion: 1, language: 'zh', activeCircleId: circle.id, circles: [circle], activeTab: 'feed' };
+  return { schemaVersion: 1, language: 'zh', activeCircleId: circle.id, circles: [circle], activeTab: 'feed', theme: 'day' };
 }
 
 function cleanMember(member) {
@@ -451,7 +499,7 @@ function normalizeStore(raw) {
   const circles = raw.circles.map(normalizeCircle);
   if (new Set(circles.map((circle) => circle.id)).size !== circles.length) throw new Error('Backup contains duplicate circle IDs.');
   const activeCircleId = circles.some((c) => c.id === raw.activeCircleId) ? raw.activeCircleId : circles[0].id;
-  return { schemaVersion: 1, language: raw.language === 'en' ? 'en' : 'zh', activeCircleId, circles, activeTab: ['feed', 'outing', 'archive'].includes(raw.activeTab) ? raw.activeTab : 'feed' };
+  return { schemaVersion: 1, language: raw.language === 'en' ? 'en' : 'zh', activeCircleId, circles, activeTab: ['feed', 'outing', 'archive'].includes(raw.activeTab) ? raw.activeTab : 'feed', theme: raw.theme === 'night' ? 'night' : 'day' };
 }
 
 let store;
@@ -530,6 +578,7 @@ function renderHeader() {
         <label class="circle-picker"><span class="sr-only">${tr('切换圈子', 'Switch circle')}</span><select id="circle-select" aria-label="${tr('切换圈子', 'Switch circle')}">${store.circles.map((c) => `<option value="${esc(c.id)}" ${c.id === circle.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label>
         <span class="member-count" title="${tr('圈内成员', 'Circle members')}">🔒 ${circle.members.length}/${circle.capacity}</span>
         <button class="button button-ghost language-button" data-action="language">${store.language === 'zh' ? 'EN' : '华语'}</button>
+        <button class="button button-ghost theme-toggle" data-action="theme" aria-label="${store.theme === 'night' ? tr('切换日间模式', 'Switch to daytime mode') : tr('切换夜间模式', 'Switch to night mode')}" title="${store.theme === 'night' ? tr('日间模式', 'Day mode') : tr('夜间模式', 'Night mode')}">${store.theme === 'night' ? '☀️' : '🌙'} <span>${store.theme === 'night' ? tr('日间', 'Day') : tr('夜间', 'Night')}</span></button>
         ${installButton}
         <button class="avatar-button" data-action="profile" title="${esc(me.name)}">${avatar(me, 30)}</button>
       </div>
@@ -607,8 +656,10 @@ function renderArchive(circle) {
 
 function renderMain() {
   const circle = circleNow();
+  document.documentElement.dataset.theme = store.theme === 'night' ? 'night' : 'day';
+  const ambience = '<div class="ambient-scene" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>';
   const content = store.activeTab === 'outing' ? renderOuting(circle) : store.activeTab === 'archive' ? renderArchive(circle) : renderFeed(circle);
-  document.getElementById('app').innerHTML = `${renderHeader()}<main class="app-main">${renderHero()}${renderTabs()}${content}<footer class="app-footer"><span>THE LOUNGE · ${tr('小圈子的舒服角落', 'A quiet corner for your circle')}</span><span>${tr('原型数据只保存在此设备', 'Prototype data stays on this device')}</span></footer></main><div id="toast" class="toast" role="status" aria-live="polite"></div><dialog id="app-dialog" class="app-dialog" aria-labelledby="dialog-title"><div id="dialog-content"></div></dialog>`;
+  document.getElementById('app').innerHTML = `${ambience}${renderHeader()}<main class="app-main">${renderHero()}${renderTabs()}${content}<footer class="app-footer"><span>THE LOUNGE · ${tr('小圈子的舒服角落', 'A quiet corner for your circle')}</span><span>${tr('原型数据只保存在此设备', 'Prototype data stays on this device')}</span></footer></main><div id="toast" class="toast" role="status" aria-live="polite"></div><dialog id="app-dialog" class="app-dialog" aria-labelledby="dialog-title"><div id="dialog-content"></div></dialog>`;
 }
 
 function renderAll() {
@@ -715,6 +766,7 @@ function handleClick(event) {
   const action = button.dataset.action;
   const circle = circleNow();
   if (action === 'language') { store.language = store.language === 'zh' ? 'en' : 'zh'; renderAll(); }
+  else if (action === 'theme') { store.theme = store.theme === 'night' ? 'day' : 'night'; renderAll(); toast(store.language === 'zh' ? (store.theme === 'night' ? '夜间模式已开启。' : '日间模式已开启。') : (store.theme === 'night' ? 'Night mode is on.' : 'Day mode is on.')); }
   else if (action === 'tab') { store.activeTab = button.dataset.tab; replyOpenFor = null; renderAll(); }
   else if (action === 'switch-member') { if (circle.members.some((m) => m.id === button.dataset.id)) { circle.currentMemberId = button.dataset.id; renderAll(); } }
   else if (action === 'invite') openInviteDialog();
