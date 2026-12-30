@@ -2,6 +2,19 @@
 
 A mobile-first prototype for small, invite-only communities. This version is an **offline/local prototype**: it runs in a browser or inside a Capacitor Android shell, and saves data on the current device. It does not yet synchronize data between people or enforce real invitation security.
 
+## Experimental Rust / Tauri Android migration
+
+The Rust migration is being developed on the separate `migration/rust-tauri` branch. The `main` branch remains the stable Vite + Capacitor prototype while this path is verified.
+
+- Tauri 2 and the Rust crate live in `src-tauri/`.
+- Existing HTML/CSS/Vite UI is retained to preserve the current warm, comfortable design.
+- The first pure Rust domain module is weekly availability under `src-tauri/src/availability.rs`.
+- Native calls are centralised in `src/native/tauri.js`.
+- See [PROJECT_HANDOFF.md](PROJECT_HANDOFF.md), [CONTRIBUTING.md](CONTRIBUTING.md), and [docs/RUST_MIGRATION.md](docs/RUST_MIGRATION.md) before making changes.
+- This is a foundation, not yet a completed migration: the UI is not connected to the Rust availability command, Supabase is not connected, and the Tauri Android build/device test still must pass.
+
+Do not remove Capacitor or merge the migration into `main` until the Tauri Android APK is built in CI, installed and tested on a physical ARM64 phone, and reviewed for regressions.
+  
 ## What works in this prototype
 
 - Multiple local circles, each with its own name, description, member limit, posts, noticeboard, outing availability, and memory capsules.
