@@ -92,7 +92,7 @@ function sampleCircle() {
 
 function freshStore() {
   const circle = sampleCircle();
-  return { schemaVersion: 1, language: 'zh', activeCircleId: circle.id, circles: [circle], activeTab: 'feed' };
+  return { schemaVersion: 1, language: 'zh', activeCircleId: circle.id, circles: [circle], activeTab: 'feed', theme: 'day' };
 }
 
 function cleanMember(member) {
@@ -167,7 +167,7 @@ function normalizeStore(raw) {
   const circles = raw.circles.map(normalizeCircle);
   if (new Set(circles.map((circle) => circle.id)).size !== circles.length) throw new Error('Backup contains duplicate circle IDs.');
   const activeCircleId = circles.some((c) => c.id === raw.activeCircleId) ? raw.activeCircleId : circles[0].id;
-  return { schemaVersion: 1, language: raw.language === 'en' ? 'en' : 'zh', activeCircleId, circles, activeTab: ['feed', 'outing', 'archive'].includes(raw.activeTab) ? raw.activeTab : 'feed' };
+  return { schemaVersion: 1, language: raw.language === 'en' ? 'en' : 'zh', activeCircleId, circles, activeTab: ['feed', 'outing', 'archive'].includes(raw.activeTab) ? raw.activeTab : 'feed', theme: raw.theme === 'night' ? 'night' : 'day' };
 }
 
 let store;
@@ -246,6 +246,7 @@ function renderHeader() {
         <label class="circle-picker"><span class="sr-only">${tr('切换圈子', 'Switch circle')}</span><select id="circle-select" aria-label="${tr('切换圈子', 'Switch circle')}">${store.circles.map((c) => `<option value="${esc(c.id)}" ${c.id === circle.id ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label>
         <span class="member-count" title="${tr('圈内成员', 'Circle members')}">🔒 ${circle.members.length}/${circle.capacity}</span>
         <button class="button button-ghost language-button" data-action="language">${store.language === 'zh' ? 'EN' : '华语'}</button>
+        <button class="button button-ghost theme-toggle" data-action="theme" aria-label="${store.theme === 'night' ? tr('切换日间模式', 'Switch to daytime mode') : tr('切换夜间模式', 'Switch to night mode')}" title="${store.theme === 'night' ? tr('日间模式', 'Day mode') : tr('夜间模式', 'Night mode')}">${store.theme === 'night' ? '☀️' : '🌙'} <span>${store.theme === 'night' ? tr('日间', 'Day') : tr('夜间', 'Night')}</span></button>
         ${installButton}
         <button class="avatar-button" data-action="profile" title="${esc(me.name)}">${avatar(me, 30)}</button>
       </div>
@@ -323,8 +324,10 @@ function renderArchive(circle) {
 
 function renderMain() {
   const circle = circleNow();
+  document.documentElement.dataset.theme = store.theme === 'night' ? 'night' : 'day';
+  const ambience = '<div class="ambient-scene" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>';
   const content = store.activeTab === 'outing' ? renderOuting(circle) : store.activeTab === 'archive' ? renderArchive(circle) : renderFeed(circle);
-  document.getElementById('app').innerHTML = `${renderHeader()}<main class="app-main">${renderHero()}${renderTabs()}${content}<footer class="app-footer"><span>THE LOUNGE · ${tr('小圈子的舒服角落', 'A quiet corner for your circle')}</span><span>${tr('原型数据只保存在此设备', 'Prototype data stays on this device')}</span></footer></main><div id="toast" class="toast" role="status" aria-live="polite"></div><dialog id="app-dialog" class="app-dialog" aria-labelledby="dialog-title"><div id="dialog-content"></div></dialog>`;
+  document.getElementById('app').innerHTML = `${ambience}${renderHeader()}<main class="app-main">${renderHero()}${renderTabs()}${content}<footer class="app-footer"><span>THE LOUNGE · ${tr('小圈子的舒服角落', 'A quiet corner for your circle')}</span><span>${tr('原型数据只保存在此设备', 'Prototype data stays on this device')}</span></footer></main><div id="toast" class="toast" role="status" aria-live="polite"></div><dialog id="app-dialog" class="app-dialog" aria-labelledby="dialog-title"><div id="dialog-content"></div></dialog>`;
 }
 
 function renderAll() {
@@ -431,6 +434,7 @@ function handleClick(event) {
   const action = button.dataset.action;
   const circle = circleNow();
   if (action === 'language') { store.language = store.language === 'zh' ? 'en' : 'zh'; renderAll(); }
+  else if (action === 'theme') { store.theme = store.theme === 'night' ? 'day' : 'night'; renderAll(); toast(store.language === 'zh' ? (store.theme === 'night' ? '夜间模式已开启。' : '日间模式已开启。') : (store.theme === 'night' ? 'Night mode is on.' : 'Day mode is on.')); }
   else if (action === 'tab') { store.activeTab = button.dataset.tab; replyOpenFor = null; renderAll(); }
   else if (action === 'switch-member') { if (circle.members.some((m) => m.id === button.dataset.id)) { circle.currentMemberId = button.dataset.id; renderAll(); } }
   else if (action === 'invite') openInviteDialog();
